@@ -1,0 +1,14 @@
+dbt_bike:
+  outputs:
+    dev:
+      dataset: dbt_bikes_medaillon
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      keyfile: /opt/airflow/keys/key.json
+      location: US
+      method: service-account
+      priority: interactive
+      project: spheric-duality-466712-a9
+      threads: 6
+      type: bigquery
+  target: dev

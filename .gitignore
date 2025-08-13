@@ -1,0 +1,33 @@
+# Environnement virtuel Python
+.venv/
+
+# Fichiers d'environnement
+.env
+#keys
+keys/key.json
+
+# Logs
+logs/
+
+# VSCode
+.vscode/
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc
+
+# DBT
+target/
+dbt_modules/
+
+# Docker logs
+*.log
+
+# MacOS
+.DS_Store
+
+#config
+config/
+
+#py 
+dags/our_first_dag.py
