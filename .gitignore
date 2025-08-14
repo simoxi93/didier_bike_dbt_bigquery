@@ -33,3 +33,5 @@ config/
 dags/our_first_dag.py
 
 dbt_bike/models/example/
+
+dbt_bike/models/example/
