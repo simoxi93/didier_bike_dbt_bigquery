@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "cleaned customers data from bigquery"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null:
+              tags: ["bronze"]
+          - unique:
+              tags: ["bronze"]
+  - name: stg_order_items
+    description: "cleaned and transform order_items data"
+    columns: 
+      - name: order_id
+        tests:
+          - not_null:
+              tags: ["bronze"] 
+      - name: item_id
+        tests:
+          - not_null:
+              tags: ["bronze"] 
+      - name: product_id
+        tests:
+          - not_null:
+              tags: ["bronze"] 
+  - name: stg_orders
+    description: "cleaned and transformed order data"
+    columns:
+      - name: order_id
+        tests:
+          - unique:
+              tags: ["bronze"] 
+          - not_null:
+              tags: ["bronze"] 
+      - name: order_date
+        tests:
+          - date_format:
+              pattern: '^\d{4}-\d{2}-\d{2}$'
+              tags: ["bronze"]
+      - name: required_date
+        tests:
+          - date_format:
+              pattern: '^\d{4}-\d{2}-\d{2}$'
+              tags: ["bronze"]
+  - name: stg_products
+    description: "cleaned products data from bigquery"
+    columns:
+      - name: product_id
+        tests:
+          - unique:
+              tags: ["bronze"]
+          - not_null:
+              tags: ["bronze"]      

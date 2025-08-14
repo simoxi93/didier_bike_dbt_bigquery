@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mrt_customers
+    description: "KPI for customer vision"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null:
+              tags: ["gold"]
+      - name: total_orders
+        tests:
+          - not_null:
+              tags: ["gold"]
+      - name: total_revenue
+        tests:
+          - not_null:
+              tags: ["gold"]
+  - name: mrt_products
+    description: "KPI for products vision"
+    columns: 
+      - name: product_id
+        tests:
+          - not_null:
+              tags: ["gold"]
+      - name: total_orders
+        tests:
+          - not_null:
+              tags: ["gold"]
+      - name: total_quantity_sold
+        tests:
+          - not_null:
+              tags: ["gold"]
+      - name: total_revenue
+        tests:
+          - not_null:
+              tags: ["gold"]

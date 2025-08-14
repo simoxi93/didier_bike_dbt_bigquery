@@ -19,4 +19,4 @@ select
 from products p 
 left join order_items oi on oi.product_id=p.product_id
 left join orders o on o.order_id=oi.order_id
-where oi.product_id is null
+where oi.product_id is not null

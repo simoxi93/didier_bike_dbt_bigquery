@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_customer_orders
+    description: "transformed customer orders from stagsging layer"
+    columns:
+      - name: order_id
+        tests:
+          - not_null:
+              tags: ["silver"]
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+              tags: ["silver"]     
+      - name: customer_id
+        tests:
+          - not_null:
+              tags: ["silver"]
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+              tags: ["silver"]
+  - name: int_product_orders
+    description: "transformed products orders from stagsging layer"
+    columns:
+      - name: product_id
+        tests:
+          - not_null:
+              tags: ["silver"]
+          - relationships: 
+              to: ref('stg_products')
+              field: product_id
+              tags: ["silver"]
+      - name: order_id
+        tests:
+          - not_null:
+              tags: ["silver"]
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+              tags: ["silver"]
+          
+
+
+      
+          
