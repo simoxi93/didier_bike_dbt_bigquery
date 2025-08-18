@@ -3,4 +3,4 @@ ETL pipeline loading flat file with python into BigQuery and transform with dbt
 
 
 ## Architecture:
-![Pipeline](DBT_ARCHITECTURE.png)
+![Pipeline](airflow_gcp.png)
